@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UXPeriment</title>
+<link rel="preconnect" href="assets/fonts/ClashDisplay-Regular.otf" />
+<link href="assets/fonts/ClashDisplay-Regular.otf" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<section id="start" class="screen active" aria-labelledby="start-title">
+  <header class="header">
+    <div class="logo">UXPeriment</div>
+  </header>
+  <div class="start">
+    <h1 id="start-title">Make it work</h1>
+    <p class="lead">A flawed interface is about to load. Redesign it until it works, using four UX principles: alignment and spacing, hierarchy, contrast, and accessibility.</p>
+
+    <div class="panel">
+      <h2>How it works</h2>
+      <ol>
+        <li>Click <strong>Start</strong> and a randomized, deliberately flawed interface loads.</li>
+        <li>Select any element on the canvas or pick it from the list. Drag it anywhere, or fine-tune it in the inspector.</li>
+        <li>Your UX score updates live. Reach <strong>80%</strong> to unlock saving.</li>
+        <li>Save your redesign, then keep editing, generate a new interface, or close the game and return here.</li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h2>The four principles</h2>
+      <div class="principles">
+        <div><strong>Alignment &amp; Spacing</strong><span>Put elements on one shared left edge, and leave consistent gaps between them.</span></div>
+        <div><strong>Hierarchy</strong><span>Make the most important text the most prominent, with clear steps down in size and weight.</span></div>
+        <div><strong>Contrast</strong><span>Make text readable against its background.</span></div>
+        <div><strong>Accessibility</strong><span>Use readable sizes, comfortable line height, large tap targets, and labelled inputs.</span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="start-btn" type="button">Start</button>
+      <span class="small" id="saved-count">Saved designs this session: 0</span>
+    </div>
+  </div>
+</section>
+
+<section id="editor" class="screen" aria-label="Redesign editor">
+  <header class="header">
+    <button class="icon-btn" id="exit-btn" type="button" aria-label="Exit to start">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M25 4 L6 15 L25 26 Z" fill="#7d6661"/></svg>
+    </button>
+    <div class="header-actions">
+      <button class="btn" id="undo-btn" type="button" disabled aria-keyshortcuts="Control+Z">Undo</button>
+      <button class="btn" id="redo-btn" type="button" disabled aria-keyshortcuts="Control+Y Control+Shift+Z">Redo</button>
+      <button class="btn" id="reset-btn" type="button">Reset</button>
+    </div>
+    <div class="logo">UXPeriment</div>
+  </header>
+
+  <div class="layout">
+    <div class="tools">
+      <div class="box" id="inspector">
+        <h3>Inspector</h3>
+        <div class="canvas-ctl">
+          <div class="ctl">
+            <label for="p-canvasBg">Canvas background <output id="canvas-hex"></output></label>
+            <input type="color" id="p-canvasBg" value="#ffffff" />
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="controls"><p class="empty">Select an element on the canvas to edit it.</p></div>
+      </div>
+    </div>
+
+    <main class="stage">
+      <p class="stage-note">Click an element to select it, drag it to move it, or drag its blue corner to resize it. On text, the corner changes the font size.</p>
+      <div class="canvas" id="canvas"></div>
+    </main>
+
+    <aside class="side">
+      <div class="box">
+        <h3 class="score-title">UX Score <span id="score-num">0%</span></h3>
+        <div class="bar" id="bar" role="progressbar" aria-label="UX score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="bar-fill" id="bar-fill"></div>
+          <div class="bar-mark" aria-hidden="true"></div>
+        </div>
+        <p class="save-hint" id="save-hint" aria-live="polite"></p>
+        <button class="btn primary" id="save-btn" type="button" disabled>Save redesign</button>
+      </div>
+      <div class="box">
+        <h3>Principles</h3>
+        <div id="scorecard"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="keys">
+    <span><kbd>Drag</kbd> move element</span>
+    <span><kbd>Corner</kbd> resize</span>
+    <span><kbd>Ctrl</kbd> + <kbd>Z</kbd> undo</span>
+    <span><kbd>Ctrl</kbd> + <kbd>Y</kbd> redo</span>
+    <span>Reach 80% to save</span>
+  </footer>
+</section>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <h2 id="m-title">Redesign saved</h2>
+    <p>Final score: <span id="m-score"></span>. What would you like to do next?</p>
+    <div class="modal-actions">
+      <button class="btn primary" id="m-continue" type="button">Continue editing</button>
+      <button class="btn" id="m-new" type="button">Generate another interface</button>
+      <button class="btn" id="m-close" type="button">Close game and return to start</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
