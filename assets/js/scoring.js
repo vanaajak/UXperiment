@@ -1,4 +1,4 @@
-const PASS = 70;
+const PASS = 75;
 
 function hexToRgb(hex) {
   const r = parseInt(hex.slice(1, 3), 16);
