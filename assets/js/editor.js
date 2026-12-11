@@ -1,5 +1,6 @@
 const startBtn = document.getElementById('start-btn');
 const exitBtn = document.getElementById('exit-btn');
+const suggestionList = document.getElementById('suggestions');
 
 function show(id) {
   document.querySelectorAll('.screen').forEach(screen => {
