@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: 'Ciento';
-  src: url('../fonts/Ciento Regular.otf') format('opentype');
+  src: url('Ciento Regular.otf') format('opentype');
 }
 
 #start-title {
