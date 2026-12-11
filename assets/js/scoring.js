@@ -1,88 +1,87 @@
-const ORDER = ['h1','h2','body','input','button','caption'];
-const LABELS = {h1:'Headline',h2:'Subheading',body:'Body text',input:'Input field',button:'Button',caption:'Caption'};
-const PRINCIPLES = {align:'Alignment & Spacing',hier:'Hierarchy',contrast:'Contrast',access:'Accessibility'};
-const SCALE = [8,16,24,32,40,48,56,64];
-const PASS = 80;
-const CANVAS_W = 560, CANVAS_H = 640;
+const PASS = 70;
 
-const clone = o => JSON.parse(JSON.stringify(o));
-const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-const snap8 = v => Math.round(v / 8) * 8;
-
-// Color contrast guide from the WCAG
-function toLinear(channel){
-  const c = channel / 255;
-  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-}
-function luminance(hex){
+function hexToRgb(hex) {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
   const b = parseInt(hex.slice(5, 7), 16);
-  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+  return [r, g, b];
 }
-function contrast(a, b){
-  const brighter = Math.max(luminance(a), luminance(b));
-  const darker = Math.min(luminance(a), luminance(b));
-  return (brighter + 0.05) / (darker + 0.05);
 
-function evaluate(st){
-  const E = st.els, h1 = E.h1, h2 = E.h2, body = E.body, cap = E.caption, btn = E.button, inp = E.input;
-  const checks = [];
-  const add = (p, label, ok) => checks.push({p, label, ok: !!ok});
-const blockH = k => Math.ceil((heights[k] || 40) / 8) * 8;
-
-  // Alignment & Spacing
-  ORDER.forEach(k => {
-    const el = E[k], name = LABELS[k];
-    add('align', `${name} left edge does not match the headline`, el.x === h1.x);
-    add('align', `${name} alignment differs from the headline`, el.align === h1.align);
+function luminance(hex) {
+  const [r, g, b] = hexToRgb(hex).map(c => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   });
-  const stack = ORDER.map(k => E[k]).sort((a, b) => a.y - b.y);
-  for (let i = 0; i < stack.length - 1; i++){
-    const a = stack[i], b = stack[i + 1];
-    const gap = b.y - (a.y + blockH(a.id));
-    add('align', `Gap between ${LABELS[a.id]} and ${LABELS[b.id]} is not on the 8px scale`, SCALE.includes(gap));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(colourA, colourB) {
+  const a = luminance(colourA);
+  const b = luminance(colourB);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+function evaluate(state) {
+  const els = state.elements;
+  const checks = [];
+
+  const headline = els.find(el => el.type === 'headline');
+  const subhead = els.find(el => el.type === 'subhead');
+  const body = els.find(el => el.type === 'body');
+  const caption = els.find(el => el.type === 'caption');
+
+  for (const el of els) {
+    if (el === headline) continue;
+    checks.push({ group: 'alignment', label: el.text, pass: el.x === headline.x });
   }
 
-  // Hierarchy
-  add('hier', 'Headline must be the largest text', h1.size > h2.size && h1.size > body.size);
-  add('hier', 'Subheading should sit between headline and body size', h2.size > body.size && h2.size < h1.size);
-  add('hier', 'Headline should be at least 1.5× body size', h1.size >= 1.5 * body.size);
-  add('hier', 'Headline needs 28px+ and weight 600+', h1.size >= 28 && h1.weight >= 600);
+  if (headline && subhead && body) {
+    const biggest = Math.max(...els.map(el => el.size));
+    checks.push({ group: 'hierarchy', label: 'Headline is the biggest text', pass: headline.size === biggest });
+    checks.push({ group: 'hierarchy', label: 'Subhead is between headline and body', pass: subhead.size < headline.size && subhead.size > body.size });
+    checks.push({ group: 'hierarchy', label: 'Headline is at least 1.5× body', pass: headline.size >= body.size * 1.5 });
+  }
 
-  // Contrast
-  const TEXT_ELEMENTS = ['h1', 'h2', 'body', 'input', 'button', 'caption'];
+  for (const el of els) {
+    const background = el.bg || state.canvasBg;
+    const needed = el.type === 'headline' && el.size >= 24 ? 3 : 4.5;
+    checks.push({ group: 'contrast', label: el.text, pass: contrast(el.color, background) >= needed });
+  }
 
-  TEXT_ELEMENTS.forEach(name => {
-    const el = E[name];
+  if (body) {
+    checks.push({ group: 'accessibility', label: 'Body text is at least 16px', pass: body.size >= 16 });
+  }
+  if (caption) {
+    checks.push({ group: 'accessibility', label: 'Caption text is at least 14px', pass: caption.size >= 14 });
+  }
+  for (const el of els) {
+    if (el.type === 'button') {
+      checks.push({ group: 'accessibility', label: el.text + ' button text is at least 16px', pass: el.size >= 16 });
+    }
+    if (el.type === 'input') {
+      checks.push({ group: 'accessibility', label: el.text + ' input has a label', pass: el.text !== '' });
+    }
+  }
 
-    const background = el.bg || st.canvasBg;
+  function scoreFor(group) {
+    let count = 0;
+    let passed = 0;
+    for (const c of checks) {
+      if (c.group === group) {
+        count++;
+        if (c.pass) passed++;
+      }
+    }
+    if (count === 0) return 100;
+    return Math.round((passed / count) * 100);
+  }
 
-    const isLargeHeading = name === 'h1' && el.size >= 24;
-    const ratioNeeded = isLargeHeading ? 3 : 4.5;
+  const alignment = scoreFor('alignment');
+  const hierarchy = scoreFor('hierarchy');
+  const contrastScore = scoreFor('contrast');
+  const accessibility = scoreFor('accessibility');
 
-    const actualRatio = contrast(el.color, background);
-    add(
-      'contrast',
-      `${LABELS[name]} text has contrast ${actualRatio.toFixed(1)}:1 (needs ${ratioNeeded}:1)`,
-      actualRatio >= ratioNeeded
-    );
-  });
+  const total = Math.round((alignment + hierarchy + contrastScore + accessibility) / 4);
 
-  // Accessibility
-  add('access', 'Body text should be at least 16px', body.size >= 16);
-  add('access', 'Caption should be at least 14px', cap.size >= 14);
-  add('access', 'Body line height should be 1.5 or higher', body.lh >= 1.5);
-  add('access', 'Button tap target should be at least 44px', btn.minH >= 44);
-  add('access', 'Input field needs a visible label', inp.label === true);
-
-  const out = {}; let sum = 0;
-  Object.keys(PRINCIPLES).forEach(p => {
-    const list = checks.filter(c => c.p === p);
-    const pct = Math.round(list.filter(c => c.ok).length / list.length * 100);
-    out[p] = {pct, hints: [...new Set(list.filter(c => !c.ok).map(c => c.label))].slice(0, 3)};
-    sum += pct;
-  });
-  out.total = Math.round(sum / 4);
-  return out;
+  return { total, alignment, hierarchy, contrast: contrastScore, accessibility, checks };
 }
