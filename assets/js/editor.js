@@ -178,6 +178,19 @@ const saveBtn = document.getElementById('save-btn');
 
 function renderScore() {
   const result = evaluate(state); 
+    suggestionList.innerHTML = '';
+
+  result.checks.forEach(check => {
+    if (!check.pass) {
+      const li = document.createElement('li');
+      li.textContent = check.label;
+      suggestionList.appendChild(li);
+    }
+  });
+
+  if (suggestionList.children.length === 0) {
+    suggestionList.innerHTML = '<li>Nice work! Your design passes!</li>';
+  }
   scoreNumber.textContent = result.total;
   barFill.style.width = result.total + '%';
   saveBtn.disabled = result.total < PASS;
