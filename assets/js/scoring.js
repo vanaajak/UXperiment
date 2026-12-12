@@ -31,35 +31,83 @@ function evaluate(state) {
   const caption = els.find(el => el.type === 'caption');
 
   for (const el of els) {
-    if (el === headline) continue;
-    checks.push({ group: 'alignment', label: el.text, pass: el.x === headline.x });
+    if (headline && el !== headline) {
+      checks.push({
+        group: 'alignment',
+        label: 'Line up "' + el.text + '" with the headline',
+        pass: el.x === headline.x
+      });
+    }
+    checks.push({
+      group: 'alignment',
+      label: 'Move "' + el.text + '" away from the edge of the canvas',
+      pass: el.x >= 16 && el.x + el.width <= 544
+    });
   }
-
   if (headline && subhead && body) {
     const biggest = Math.max(...els.map(el => el.size));
-    checks.push({ group: 'hierarchy', label: 'Headline is the biggest text', pass: headline.size === biggest });
-    checks.push({ group: 'hierarchy', label: 'Subhead is between headline and body', pass: subhead.size < headline.size && subhead.size > body.size });
-    checks.push({ group: 'hierarchy', label: 'Headline is at least 1.5× body', pass: headline.size >= body.size * 1.5 });
+    checks.push({
+      group: 'hierarchy',
+      label: 'Make the headline the biggest text',
+      pass: headline.size === biggest
+    });
+    checks.push({
+      group: 'hierarchy',
+      label: 'Make the subhead smaller than the headline but bigger than the body',
+      pass: subhead.size < headline.size && subhead.size > body.size
+    });
+    checks.push({
+      group: 'hierarchy',
+      label: 'Make the headline bigger than the body text',
+      pass: headline.size >= body.size * 1.5
+    });
   }
 
   for (const el of els) {
     const background = el.bg || state.canvasBg;
     const needed = el.type === 'headline' && el.size >= 24 ? 3 : 4.5;
-    checks.push({ group: 'contrast', label: el.text, pass: contrast(el.color, background) >= needed });
+    checks.push({
+      group: 'contrast',
+      label: 'Change the colours of "' + el.text + '" so that it's easier to read',
+      pass: contrast(el.color, background) >= needed
+    });
   }
 
+  if (headline) {
+    checks.push({
+      group: 'accessibility',
+      label: 'Make the headline at least 24px',
+      pass: headline.size >= 24
+    });
+  }
   if (body) {
-    checks.push({ group: 'accessibility', label: 'Body text is at least 16px', pass: body.size >= 16 });
+    checks.push({
+      group: 'accessibility',
+      label: 'Make the body text at least 16px',
+      pass: body.size >= 16
+    });
   }
   if (caption) {
-    checks.push({ group: 'accessibility', label: 'Caption text is at least 14px', pass: caption.size >= 14 });
+    checks.push({
+      group: 'accessibility',
+      label: 'Make the caption at least 14px',
+      pass: caption.size >= 14
+    });
   }
   for (const el of els) {
     if (el.type === 'button') {
-      checks.push({ group: 'accessibility', label: el.text + ' button text is at least 16px', pass: el.size >= 16 });
+      checks.push({
+        group: 'accessibility',
+        label: 'Make the button text at least 16px',
+        pass: el.size >= 16
+      });
     }
     if (el.type === 'input') {
-      checks.push({ group: 'accessibility', label: el.text + ' input has a label', pass: el.text !== '' });
+      checks.push({
+        group: 'accessibility',
+        label: 'Consider adding a label to the input field!',
+        pass: el.text !== ''
+      });
     }
   }
 
