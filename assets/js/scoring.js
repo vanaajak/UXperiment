@@ -68,7 +68,7 @@ function evaluate(state) {
     const needed = el.type === 'headline' && el.size >= 24 ? 3 : 4.5;
     checks.push({
       group: 'contrast',
-      label: 'Change the colours of "' + el.text + '" so that it's easier to read',
+      label: 'Change the colours of "' + el.text + '" so that it is easier to read',,
       pass: contrast(el.color, background) >= needed
     });
   }
