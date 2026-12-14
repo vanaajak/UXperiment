@@ -294,3 +294,17 @@ kbd {
 #suggestions li {
   margin-bottom: 6px;
 }
+@media (max-width: 700px) {
+  .shortcuts {
+    display: none;
+  }
+
+  .editor-header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tools {
+    order: -1;
+  }
+}
