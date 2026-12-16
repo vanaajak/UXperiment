@@ -347,3 +347,13 @@ kbd {
     order: 1;
   }
 }
+@media (min-width: 901px) {
+  .editor-layout {
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+  }
+
+  .side {
+    max-width: 640px;
+  }
+}
