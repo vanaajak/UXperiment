@@ -308,3 +308,14 @@ kbd {
     order: -1;
   }
 }
+
+.editor-layout {
+  align-items: start;
+  gap: 24px;
+}
+
+.side {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
