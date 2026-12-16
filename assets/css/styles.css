@@ -165,8 +165,8 @@ body {
 
 .editor-layout {
   display: grid;
-  grid-template-columns: auto 320px;
-  gap: 32px;
+  grid-template-columns: auto 500px;
+  gap: 24px;
   align-items: start;
 }
 
