@@ -22,29 +22,29 @@ exitBtn.addEventListener('click', () => show('start'));
 
 const templates = [
   [
-    { id: 'h1', type: 'headline', text: 'Youth Camp registration', x: 40, y: 60, width: 300, size: 32, color: '#4b3f3b', bg: '', align: 'left', weight: 700 },
-    { id: 'h2', type: 'subhead', text: 'Sign up for an adventure with friends!', x: 40, y: 120, width: 300, size: 24, color: '#4b3f3b', bg: '', align: 'left', weight: 600 },
-    { id: 'body', type: 'body', text: 'Join us this summer for Faith, Fellowship and Fun!', x: 40, y: 180, width: 300, size: 16, color: '#4b3f3b', bg: '', align: 'left', weight: 400 },
+    { id: 'h1', type: 'headline', text: 'Youth Camp registration', x: 40, y: 60, width: 300, size: 22, color: '#4b3f3b', bg: '', align: 'left', weight: 700 },
+    { id: 'h2', type: 'subhead', text: 'Sign up for an adventure with friends!', x: 40, y: 120, width: 300, size: 28, color: '#4b3f3b', bg: '', align: 'left', weight: 600 },
+    { id: 'body', type: 'body', text: 'Join us this summer for Faith, Fellowship and Fun!', x: 40, y: 180, width: 300, size: 14, color: '#E5D3DB', bg: '', align: 'left', weight: 400 },
     { id: 'input', type: 'input', text: 'Full name', x: 40, y: 260, width: 300, size: 16, color: '#4b3f3b', bg: '#ffffff', align: 'left', weight: 400 },
-    { id: 'button', type: 'button', text: 'Register', x: 40, y: 320, width: 160, size: 16, color: '#ffffff', bg: '#8ccfd6', align: 'center', weight: 600 },
-    { id: 'caption', type: 'caption', text: 'Free for youth under 13.', x: 40, y: 380, width: 300, size: 14, color: '#4b3f3b', bg: '', align: 'left', weight: 400 }
+    { id: 'button', type: 'button', text: 'Register', x: 40, y: 320, width: 160, size: 14, color: '#ffffff', bg: '#8ccfd6', align: 'center', weight: 600 },
+    { id: 'caption', type: 'caption', text: 'Free for youth under 13.', x: 40, y: 380, width: 300, size: 12, color: '#cbbcb7', bg: '', align: 'left', weight: 400 }
   ],
- [
-    { id: 'h1', type: 'headline', text: 'Design Student Association', x: 40, y: 60, width: 300, size: 32, color: '#4b3f3b', bg: '', align: 'left', weight: 700 },
-    { id: 'h2', type: 'subhead', text: 'A place for community and growth.', x: 40, y: 120, width: 300, size: 24, color: '#4b3f3b', bg: '', align: 'left', weight: 600 },
-    { id: 'body', type: 'body', text: 'Register to be a member of our design community and gain access to exclusive events and resources.', x: 40, y: 180, width: 300, size: 16, color: '#4b3f3b', bg: '', align: 'left', weight: 400 },
+  [
+    { id: 'h1', type: 'headline', text: 'Design Student Association', x: 40, y: 60, width: 300, size: 24, color: '#4b3f3b', bg: '', align: 'left', weight: 700 },
+    { id: 'h2', type: 'subhead', text: 'A place for community and growth.', x: 40, y: 120, width: 300, size: 26, color: '#4b3f3b', bg: '', align: 'left', weight: 600 },
+    { id: 'body', type: 'body', text: 'Register to be a member of our design community and gain access to exclusive events and resources.', x: 40, y: 180, width: 300, size: 16, color: '#cbbcb7', bg: '', align: 'left', weight: 400 },
     { id: 'input', type: 'input', text: 'Email address', x: 40, y: 260, width: 300, size: 16, color: '#4b3f3b', bg: '#ffffff', align: 'left', weight: 400 },
-    { id: 'button', type: 'button', text: 'Register', x: 40, y: 320, width: 160, size: 16, color: '#ffffff', bg: '#8ccfd6', align: 'center', weight: 600 },
-    { id: 'caption', type: 'caption', text: 'Club fees apply.', x: 40, y: 380, width: 300, size: 14, color: '#4b3f3b', bg: '', align: 'left', weight: 400 }  
-],
-[
-    { id: 'h1', type: 'headline', text: "Mama's Soul Food", x: 40, y: 60, width: 300, size: 32, color: '#4b3f3b', bg: '', align: 'left', weight: 700 },
+    { id: 'button', type: 'button', text: 'Register', x: 40, y: 320, width: 160, size: 14, color: '#ffffff', bg: '#8ccfd6', align: 'center', weight: 600 },
+    { id: 'caption', type: 'caption', text: 'Club fees apply.', x: 40, y: 380, width: 300, size: 14, color: '#E5D3DB', bg: '', align: 'left', weight: 400 }
+  ],
+  [
+    { id: 'h1', type: 'headline', text: "Mama's Soul Food", x: 40, y: 60, width: 300, size: 20, color: '#4b3f3b', bg: '', align: 'left', weight: 700 },
     { id: 'h2', type: 'subhead', text: 'Catering Service Request.', x: 40, y: 120, width: 300, size: 24, color: '#4b3f3b', bg: '', align: 'left', weight: 600 },
-    { id: 'body', type: 'body', text: 'Skip the cooking! Let us handle it for you.', x: 40, y: 180, width: 300, size: 16, color: '#4b3f3b', bg: '', align: 'left', weight: 400 },
-    { id: 'body2', type: 'body', text: 'Schedule a call with us to discuss your catering needs and we will provide you with a quote.', x: 40, y: 230, width: 300, size: 16, color: '#4b3f3b', bg: '', align: 'left', weight: 400 },
+    { id: 'body', type: 'body', text: 'Skip the cooking! Let us handle it for you.', x: 40, y: 180, width: 300, size: 14, color: '#cbbcb7', bg: '', align: 'left', weight: 400 },
+    { id: 'body2', type: 'body', text: 'Schedule a call with us to discuss your catering needs and we will provide you with a quote.', x: 40, y: 230, width: 300, size: 14, color: '#4b3f3b', bg: '', align: 'left', weight: 400 },
     { id: 'input', type: 'input', text: 'Name and Email', x: 40, y: 310, width: 300, size: 16, color: '#4b3f3b', bg: '#ffffff', align: 'left', weight: 400 },
-    { id: 'button', type: 'button', text: 'Book Call', x: 40, y: 370, width: 160, size: 16, color:'#ffffff', bg:'#8ccfd6', align:'center', weight: 600 },
-    { id: 'caption', type: 'caption', text: 'A member of our team will reach out to you within two business days.', x: 40, y: 430, width: 300, size: 14, color: '#4b3f3b', bg: '', align: 'left', weight: 400 }
+    { id: 'button', type: 'button', text: 'Book Call', x: 40, y: 370, width: 160, size: 14, color: '#ffffff', bg: '#8ccfd6', align: 'center', weight: 600 },
+    { id: 'caption', type: 'caption', text: 'A member of our team will reach out to you within two business days.', x: 40, y: 430, width: 300, size: 12, color: '#cbbcb7', bg: '', align: 'left', weight: 400 }
   ]
 ];
 
