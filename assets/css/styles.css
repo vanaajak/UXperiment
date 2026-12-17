@@ -321,10 +321,31 @@ kbd {
 }
 
 @media (max-width: 700px) {
-  .shortcuts,
-  .tools {
+  .shortcuts {
     display: none;
   }
+
+  .editor-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .side .panel:first-child {
+    order: -1;
+  }
+
+  .stage {
+    order: 0;
+  }
+
+  .side .panel:last-child {
+    order: 1;
+  }
+}
 
   .editor-layout {
     display: flex;
