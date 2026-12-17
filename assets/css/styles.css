@@ -294,41 +294,50 @@ kbd {
 #suggestions li {
   margin-bottom: 6px;
 }
+
+@media (min-width: 901px) {
+  .editor-layout {
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .side {
+    max-width: 800px;
+    position: sticky;
+    top: 16px;
+  }
+
+  #suggestions {
+    columns: 2;
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .editor-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
 @media (max-width: 700px) {
   .shortcuts {
     display: none;
   }
 
-  .editor-header {
-    display: flex;
-    flex-direction: column;
-  }
-
   .tools {
     order: -1;
-  }
-}
-
-.editor-layout {
-  align-items: start;
-  gap: 24px;
-}
-
-.side {
-  position: sticky;
-  top: 16px;
-  align-self: start;
-}
-
-@media (max-width: 700px) {
-  .shortcuts,
-  .tools {
-    display: none;
-  }
-
-  .editor-layout {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tools .btn {
+    height: auto;
+    white-space: nowrap;
   }
 
   .side {
@@ -346,24 +355,7 @@ kbd {
   .side .panel:last-child {
     order: 1;
   }
-}
-@media (min-width: 901px) {
-  .editor-layout {
-    grid-template-columns: auto 1fr;
-    gap: 32px;
-  }
 
-  .side {
-    max-width: 800px;
-  }
-
-  #suggestions {
-    columns: 2;
-    column-gap: 24px;
-  }
-}
-
-@media (max-width: 700px) {
   #suggestions {
     font-size: 14px;
     max-height: 180px;
@@ -371,17 +363,5 @@ kbd {
     padding-right: 8px;
   }
 }
-
-@media (max-width: 700px) {
-  .tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .tools .btn {
-    height: auto;
-    white-space: nowrap;
   }
 }
