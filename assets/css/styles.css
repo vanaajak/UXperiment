@@ -220,7 +220,7 @@ body {
 #save-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-}}
+}
 
 @media (max-width: 700px) {
   #start-title {
@@ -369,5 +369,19 @@ kbd {
     max-height: 180px;
     overflow-y: auto;
     padding-right: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tools .btn {
+    height: auto;
+    white-space: nowrap;
   }
 }
