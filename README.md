@@ -10,6 +10,6 @@ I made sure to incorporate keyboard shortcuts for accessibility and ease of use.
 
 UXperiment reflects the generative coding learned in the course specifically through the interface randomizer. Furthermore, the user's redesign is a reflection of generative coding because no two users will design the same layout. 
 
-**AI Note: AI was used for support in making specific features functional and responsive like showing me how to make the sliders responsive and creating keyboard shortcuts.**
+**AI Note: AI was used for support in making specific features functional and responsive like showing me how to make the sliders responsive and creating keyboard shortcuts. AI  was also used in solving an issue with my scoring system for the game.**
 
 - Ivana Mena-Ajakpovi - 
